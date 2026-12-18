@@ -1,0 +1,8 @@
+apiVersion: wheels/draft
+kind: VM
+metadata: {name: builder}
+spec:
+  title: The tools that build images
+  from: {vm: ubuntu-26.04@v0.1.0}
+  build: {tool: script, file: ./setup.sh}
+  size: 20Gi
