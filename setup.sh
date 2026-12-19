@@ -43,16 +43,21 @@ tar -xzf tofu.tar.gz tofu
 tar -xzf helm.tar.gz --strip-components=1 linux-amd64/helm
 install -m 755 tofu kubectl helm yq /usr/local/bin/
 
-# Each one starts.
-ansible-playbook --version | head -1
-tofu version | head -1
-kubectl version --client | head -1
+# Each one starts. Avoid piping into head under pipefail, which can fail with SIGPIPE.
+first() {
+  local out
+  out=$("$@")
+  printf '%s\n' "${out%%$'\n'*}"
+}
+first ansible-playbook --version
+first tofu version
+first kubectl version --client
 helm version --short
 yq --version
 buildah --version
 podman --version
 skopeo --version
-qemu-img --version | head -1
+first qemu-img --version
 
 apt-get clean
 rm -rf /var/lib/apt/lists/*

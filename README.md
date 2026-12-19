@@ -13,9 +13,10 @@ build other images, such as Ansible. `wheels` starts one for a build, and delete
 Their versions are pinned in `setup.sh`: Ubuntu's packages by a moment of
 [its snapshots](https://snapshot.ubuntu.com), the others by version and checksum.
 
-Build it once, after the image it's based on:
+Starting from `v0.0.2`, it is prebuilt and downloaded automatically from `ghcr.io/wheels-labs/vm-builder`
+when `wheels vm build` needs it, without logging in. To build it yourself instead:
 
 ```bash
-wheels vm build ubuntu-26.04@v0.1.0
-wheels vm build builder@v0.0.1
+wheels vm build ubuntu-26.04@v0.1.1
+wheels vm build builder@v0.0.2
 ```
