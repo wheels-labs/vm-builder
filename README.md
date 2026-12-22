@@ -17,6 +17,6 @@ Starting from `v0.0.2`, it is prebuilt and downloaded automatically from `ghcr.i
 when `wheels vm build` needs it, without logging in. To build it yourself instead:
 
 ```bash
-wheels vm build ubuntu-26.04@v0.1.1
-wheels vm build builder@v0.0.2
+wheels vm build wheels-labs/ubuntu-26.04:v0.1.2
+wheels vm build wheels-labs/builder:v0.0.3
 ```
