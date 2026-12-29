@@ -3,7 +3,7 @@ kind: VM
 metadata: {name: builder}
 spec:
   title: The tools that build images
-  from: {vm: wheels-labs/ubuntu-26.04:v0.1.2}
+  from: {vm: wheels-labs/ubuntu-26.04:v0.1.3}
   build: {tool: script, file: ./setup.sh}
   prebuilt: true
   size: 20Gi

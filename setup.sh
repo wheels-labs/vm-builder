@@ -3,7 +3,7 @@
 set -euo pipefail
 
 # The packages as Ubuntu had them at this moment.
-snapshot=20261215T000000Z
+snapshot=20261229T000000Z
 
 # What Ubuntu doesn't have, from the projects themselves.
 tofu=1.13.12
